@@ -1,0 +1,134 @@
+/* Update container to keep items side-by-side */
+@media screen and (max-width: 768px) {
+    div[style*="display: flex"] {
+        flex-direction: column !important;
+        align-items: center !important;
+        text-align: center;}
+    }
+#container {
+    display: flex;
+    justify-content: space-between;
+    gap: 40px;
+    padding: 40px;
+}
+
+/* Style for the active/selected day */
+.days div.active {
+    background-color: palevioletred;
+    color: white;
+}
+.left {
+    width: 400px; 
+    min-width: 350px;
+     margin-left: 90px;
+}
+/* Right side Task Panel */
+.right {
+    width: 350px;
+    background-color: rgba(255, 255, 255, 0.85);
+    backdrop-filter: blur(10px);
+    border-radius: 20px;
+    padding: 20px;
+    box-shadow: 0 15px 35px rgba(0, 0, 0, 0.1);
+    display: flex;
+    flex-direction: column;
+    margin-right: 90px;
+}
+.calendar {
+    width: 100%;
+    background-color: rgba(255, 255, 255, 0.75); /* Soft transparent background */
+    backdrop-filter: blur(10px);
+    border-radius: 20px;
+    padding: 20px;
+    box-shadow: 0 15px 35px rgba(0, 0, 0, 0.05);
+}
+.weekdays {
+    display: grid !important;
+    grid-template-columns: repeat(7, 1fr) !important;
+    text-align: center;
+    font-weight: bold;
+    color: palevioletred;
+    margin-bottom: 15px;
+    width: 100%;
+}
+.days {
+    display: grid !important;
+    grid-template-columns: repeat(7, 1fr) !important;
+    row-gap: 12px;
+    column-gap: 5px;
+    text-align: center;
+    width: 100%;
+}
+.days div {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 40px;
+    width: 40px;
+    margin: auto;
+    border-radius: 50%;
+    cursor: pointer;
+    font-weight: 500;
+    color: rgb(87, 38, 6);
+    transition: all 0.3s ease;
+}
+.today-date h2 {
+    color: rgb(87, 38, 6);
+    margin-top: 0;
+    font-size: 1.5rem;
+    border-bottom: 2px solid rgb(244, 198, 143);
+    padding-bottom: 10px;
+}
+
+.tasks-list {
+    flex-grow: 1;
+    overflow-y: auto;
+    margin-bottom: 15px;
+    min-height: 200px;
+}
+
+.no-tasks {
+    color: #888;
+    font-style: italic;
+    text-align: center;
+    margin-top: 30px;
+}
+
+/* Individual Task Items */
+.task-item {
+    background: #fff;
+    padding: 10px 15px;
+    border-radius: 8px;
+    margin-bottom: 10px;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+    color: rgb(87, 38, 6);
+    font-weight: 500;
+}
+
+/* Add Task Input controls */
+.add-task-input {
+    display: flex;
+    gap: 10px;
+}
+
+.add-task-input input {
+    flex-grow: 1;
+    padding: 10px;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    outline: none;
+}
+
+.add-task-input button {
+    background-color: rgb(0, 145, 255);
+    color: white;
+    border: none;
+    padding: 10px 15px;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: background 0.2s;
+}
+
+.add-task-input button:hover {
+    background-color: #0077cc;
+}
