@@ -1,3 +1,37 @@
+// Had l-code zidiih f l-foq gaa3 dyal ll.js
+document.addEventListener("DOMContentLoaded", () => {
+    checkUserSession();
+    
+    // T-7eqqi bli derti event listener dyal add button hna
+    const addBtn = document.getElementById('add-task-btn');
+    if(addBtn) {
+        addBtn.addEventListener('click', addNewTask);
+    }
+});
+
+function checkUserSession() {
+    const authBox = document.getElementById("auth-box");
+    if (!authBox) return;
+
+    fetch("check_session.php")
+        .then(response => response.json())
+        .then(data => {
+            if (data.logged_in) {
+                // Ila user m-connecti, n-byenlo Logout
+                authBox.innerHTML = `
+                    <a href="logout.php" class="auth-btn">
+                        <i class="fa-solid fa-user-check"></i> ${data.username} (Logout)
+                    </a>`;
+            } else {
+                // Ila guest, n-byenlo Sign In
+                authBox.innerHTML = `
+                    <a href="auth.php" class="auth-btn">
+                        <i class="fa-solid fa-right-to-bracket"></i> Sign In
+                    </a>`;
+            }
+        })
+        .catch(err => console.error("Error checking session:", err));
+}
 document.addEventListener("DOMContentLoaded", () => {
     const dateElement = document.querySelector(".date");
     const daysContainer = document.querySelector(".days");
